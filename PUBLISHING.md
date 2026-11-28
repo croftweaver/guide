@@ -297,7 +297,7 @@ running, a zone cache rule (Cache Everything on HTML) will cache the **404**, an
 404 does not reliably self-heal: observed surviving `cf-cache-status: HIT` more than 90
 minutes past a 30-minute `max-age`, immune to plain re-requests. Only a **manual dashboard
 purge** clears it (Cloudflare dashboard → the zone → Caching → Purge Cache → custom purge by
-URL; wrangler's OAuth token has `zone (read)` only and cannot purge programmatically). So:
+URL; wrangler's login has read-only zone access (`zone:read`), so it cannot purge programmatically). So:
 
 - Until the production build has finished (the Builds page in the dashboard shows it
   succeeded), verify new pages ONLY on the build's version URL, which the build log prints:

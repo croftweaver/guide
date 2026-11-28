@@ -1,6 +1,7 @@
-suite_commit: 8e3c002e8b307be9871008ed20eb751c385c4a8f
-copied: 2026-11-20
+suite_commit: 6bd794ea3403b989fe7feb246cc07c4beff64827
+copied: 2026-11-28
 kept: AGENTS.md — the site's §5 has no legal-page draft-notice bullet (it has no legal pages), so 0.36's one change to AGENTS.md, in that bullet, is not taken
-kept: PUBLISHING.md — the site's copy is two-stage and drops the single-stage and deploy-by-command sections; only the "Ship again?" paragraph (0.36, its wording changed in 0.38) is taken
+kept: PUBLISHING.md — the site's copy is two-stage and drops the single-stage and deploy-by-command sections; only the "Ship again?" paragraph (0.36, its wording changed in 0.38) and the 0.39 `zone:read` wording are taken; the 0.39 Wrangler-login permission notes sit in the dropped deploy-by-command sections
 kept: tests/navigation.spec.ts — the site's footer test (its footer links croftweaver.com's privacy page, imprint and home page) stays beside the kit's 0.38 file
-kept: README.md — the site's own; the kit's 0.38 change to its README (file list, one sentence on orphan-exempt.txt) is not taken
+kept: README.md — the site's own; the kit's 0.38 and 0.39 changes to its README (file list, one sentence on orphan-exempt.txt, language-versions in the test list) are not taken
+kept: package.json — the site's own; the kit's 0.39 bumps (wrangler 4.168.0, @playwright/test ^1.65.1, @axe-core/playwright ^4.14.1, @types/node ^26) are not taken, since no 0.39 test or script needs them (the site stays on wrangler 4.162.0)

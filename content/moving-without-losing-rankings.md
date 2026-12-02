@@ -59,7 +59,7 @@ built, that has to end on the day you move. Google's list of common mistakes has
 - **How fast Google notices.** "There are no fixed crawl frequencies". As a general rule, Google says, "a small to
   medium-sized website can take a few weeks for most pages to move"
   ([Google, Aug 2026](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)).
-- **Where you end up.** Google calls the ups and downs normal, and says "a site's rankings will
+- **Where you end up.** Google calls the ups and downs during a move temporary and normal, and says "a site's rankings will
   settle down over time"
   ([Google, Aug 2026](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)).
   It doesn't say that they settle where they were.
@@ -85,7 +85,8 @@ The order is our suggestion. Google's own steps are in the guides linked above.
 3. **Decide each one.** A table with two columns will do: the old address, and what happens to it.
    It keeps its address, it moves to a new one, or you let it go.
 4. **Ask your new host how it does permanent redirects,** before you pay for it. Then set up one for
-   each address that moves, straight to its final page.
+   each address that moves, straight to its final page. If the domain changes, the redirects have to
+   answer at the old domain, so ask who will run them there once the old site is gone.
 5. **Test before you switch.** Open the old addresses on the new site's preview and see where you
    land. A preview on your own computer may not follow your host's redirect rules, so use one that
    is online. To see the code too, use the command under
@@ -100,16 +101,22 @@ The order is our suggestion. Google's own steps are in the guides linked above.
    owner. If your proof was a file or a tag on the old site, the new site needs it too
    ([Google, Aug 2026](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)).
    A new domain has to be added to Search Console as well.
-8. **Submit the new sitemap** in Search Console. If the domain changed, use the Change of Address
-   tool as well, after the redirects are in place
-   ([Google](https://support.google.com/webmasters/answer/9370220)).
+8. **Check that the new pages name their new addresses.** That means the links between your pages, and
+   the [canonical](/glossary/#canonical-url) tag, a line in a page's code that gives its main address.
+   Google's guide asks for both to use the new addresses
+   ([Google, Aug 2026](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)).
+9. **Open some old addresses once more,** typed in full, with the old domain if it changed. The test on
+   the preview couldn't show whether the old domain forwards.
+10. **Submit the new sitemap** in Search Console. If the domain changed, use the Change of Address
+    tool as well, after the redirects are in place
+    ([Google](https://support.google.com/webmasters/answer/9370220)).
 
 **After**
 
-9. **Watch for "Not found (404)"** in Search Console's Page indexing report. If a page you moved is
-   listed there, check its redirect.
-10. **Compare with your notes from step 1,** after a few weeks rather than after a few days.
-11. **Keep the redirects.** Google says "generally at least 1 year", and suggests you consider
+11. **Watch for "Not found (404)"** in Search Console's Page indexing report. If a page you moved is
+    listed there, check its redirect.
+12. **Compare with your notes from step 1,** after a few weeks rather than after a few days.
+13. **Keep the redirects.** Google says "generally at least 1 year", and suggests you consider
     keeping them for good, for your visitors' sake
     ([Google, Aug 2026](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)).
     If you changed domains, Google recommends paying for the old one "for at least a year"
@@ -126,8 +133,9 @@ whole folder: the scripts use each other.
 - **`make_redirects.py`** turns the list into a table to fill in, then writes the redirects from it.
   The redirects are in Cloudflare's format. For another host, the table is still your list.
 - **`check_move.py`** asks the new site for each old address and sorts the answers: kept, redirected,
-  let go, missing, or sent to the home page, among others. It only reads. The new site has to be
-  online, as a preview or live.
+  let go, missing, or sent to the home page, among others. It changes nothing on the site. The new
+  site has to be online, as a preview or live. If you change domains, it doesn't check whether the old
+  domain forwards.
 
 **What we ran, on 2 December 2026:**
 

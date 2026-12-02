@@ -75,6 +75,12 @@ export const GUIDE_PAGES: GuidePage[] = [
       'Five tests you can run yourself, with only a browser: how to run each one, what the result tells you, and what it does not tell you.',
   },
   {
+    slug: 'moving-without-losing-rankings',
+    title: 'Will moving my site lose my rankings?',
+    description:
+      'What Google says happens to rankings when a website moves, what you control (redirects, page content, Search Console), what you don\'t, and the steps in order.',
+  },
+  {
     slug: 'ai-seo-checklist',
     title: 'AI SEO checklist: what matters',
     description:

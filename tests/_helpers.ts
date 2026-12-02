@@ -14,6 +14,7 @@ export const PAGES = [
   '/how-long',
   '/why-ai-doesnt-mention-you',
   '/check-your-site',
+  '/moving-without-losing-rankings',
   '/ai-seo-checklist',
   '/seo-cheat-sheet',
   '/ai-search-cheat-sheet',

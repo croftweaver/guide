@@ -36,6 +36,7 @@ most important"
 - **How does ChatGPT decide what to say about my business?** → [How AI answers work](/how-ai-answers-work/)
 - **Why doesn't it [mention](/glossary/#mention) us at all?** → [Why AI doesn't mention you](/why-ai-doesnt-mention-you/)
 - **How long until a new site shows up?** → [How long it takes](/how-long/)
+- **Will I lose my Google rankings if I move my website?** → [Moving your website](/moving-without-losing-rankings/)
 - **Should I block AI from reading my site?** → [AI crawlers](/ai-crawlers/)
 - **Do I need an [llms.txt](/glossary/#llms-txt) file?** → [llms.txt](/llms-txt/)
 - **Does special markup ([structured data](/glossary/#structured-data)) help?** → [Structured data and FAQs](/schema-and-faq/)

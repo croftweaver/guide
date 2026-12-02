@@ -76,6 +76,7 @@ PAGES: list[tuple[str, str, list[str]]] = [
     ('how-long', 'How long until they find you?', ['Google and AI assistants,', 'on a new website.']),
     ('why-ai-doesnt-mention-you', "Why doesn't ChatGPT mention my business?", ['The usual reasons,', 'each with its source.']),
     ('check-your-site', 'Check your site', ['Five tests you can run', 'yourself.']),
+    ('moving-without-losing-rankings', 'Will I lose my rankings if I move my website?', ['What you control,', "and what you don't."]),
     ('ai-seo-checklist', 'AI SEO checklist', ['What matters, and', "what doesn't."]),
     ('seo-cheat-sheet', 'SEO cheat sheet', ['What matters for Google,', 'each row with its source.']),
     ('ai-search-cheat-sheet', 'AI search cheat sheet', ['Get named by AI,', 'each row with its source.']),

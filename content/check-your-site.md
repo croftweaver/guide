@@ -116,6 +116,9 @@ the section about scores on the [E-E-A-T](/glossary/#e-e-a-t) page ([E-E-A-T](/e
 For one list that points to these tests, and to the pages behind them, see the
 [checklist](/ai-seo-checklist/).
 
+About to move your site to another host, address or domain? Read
+[Will I lose my Google rankings if I move my website?](/moving-without-losing-rankings/) first.
+
 ---
 
 Checked on 3 November 2026.

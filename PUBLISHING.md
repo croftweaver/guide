@@ -67,6 +67,7 @@ git push
 
 # 3. Optional: put the draft online as a Preview and check it. This uses your own
 #    Cloudflare login (`npx wrangler login`, once) and prints the Preview address.
+#    From Wrangler 4.168 on, a new login also asks for a billing permission.
 npm run deploy:preview
 
 # 4. Happy? Publish it to the live site — ONE command:

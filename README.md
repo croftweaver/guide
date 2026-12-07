@@ -1,7 +1,7 @@
 # Croftweaver Guide
 
 Source of https://guide.croftweaver.com: a small guide to getting found on Google and in AI
-answers. Built with Astro from the Croftweaver starter (kit v0.39, see "Toolkit sync"), served by a Cloudflare
+answers. Built with Astro from the Croftweaver starter (kit version: see "Toolkit sync"), served by a Cloudflare
 Worker that runs no code of its own.
 
 - `npm install`, then `npm run dev` to work locally. `npm run verify` is what the pre-push
@@ -23,7 +23,7 @@ Worker that runs no code of its own.
 How this site follows the Croftweaver kit. Method: the `website-site-sync` skill.
 
 - **Last synced:** v0.40 (`a53ba0988470d4a90458f312bd0bdfa9592371dd`), 2026-12-07. Before it: v0.39 (`6bd794ea`, PR #32 at `075a1437`), v0.38 (`8e3c002e`, PR #30 at `96ba226e`), v0.36 (`39118dc7`, PR #27 at `eefe17a`). v0.37 changed no template. The stamp is `tests/TESTS-VERSION`.
-- **Kept at each sync:** `AGENTS.md` and `PUBLISHING.md` are merged by hand (the site's filled slots, its §5, its two-stage Workers text), `tests/navigation.spec.ts` keeps its footer test, `package.json` (Dependabot keeps it current), `wrangler.jsonc` and this README stay the site's own. The `kept:` lines in `tests/TESTS-VERSION` say what of the kit's change was not taken.
+- **Kept at each sync:** `AGENTS.md` and `PUBLISHING.md` are merged by hand (the site's filled slots, its §5, its two-stage Workers text), `tests/navigation.spec.ts` keeps its footer test, `package.json` (Dependabot keeps it current; the wrangler 4.171.0 pin of 0.40 came from the kit), `wrangler.jsonc` and this README stay the site's own. The `kept:` lines in `tests/TESTS-VERSION` say what of the kit's change was not taken.
 - **Left on purpose:** `orphan-exempt.txt` does not exist, as no page is left unlinked on purpose (a missing file means none). The site has no bundled `.claude/skills`, so the kit's skills are not synced.
 - **Checks:** `npm run check`, `npm run build`, `bash tests/check_analytics_gate.sh`, `bash tests/check_deploy.sh`, `SHIP_TEST_TTY=1 bash tests/check_ship_push.sh`, `npx playwright test`.
 - **Extra steps:** none.

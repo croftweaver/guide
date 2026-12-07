@@ -22,7 +22,7 @@ Worker that runs no code of its own.
 
 How this site follows the Croftweaver kit. Method: the `website-site-sync` skill.
 
-- **Last synced:** v0.39 (`6bd794ea3403b989fe7feb246cc07c4beff64827`), PR #32 at `075a1437`, 2026-11-28. Before it: v0.38 (`8e3c002e`, PR #30 at `96ba226e`), v0.36 (`39118dc7`, PR #27 at `eefe17a`). v0.37 changed no template. The stamp is `tests/TESTS-VERSION`.
+- **Last synced:** v0.40 (`a53ba0988470d4a90458f312bd0bdfa9592371dd`), 2026-12-07. Before it: v0.39 (`6bd794ea`, PR #32 at `075a1437`), v0.38 (`8e3c002e`, PR #30 at `96ba226e`), v0.36 (`39118dc7`, PR #27 at `eefe17a`). v0.37 changed no template. The stamp is `tests/TESTS-VERSION`.
 - **Kept at each sync:** `AGENTS.md` and `PUBLISHING.md` are merged by hand (the site's filled slots, its §5, its two-stage Workers text), `tests/navigation.spec.ts` keeps its footer test, `package.json` (Dependabot keeps it current), `wrangler.jsonc` and this README stay the site's own. The `kept:` lines in `tests/TESTS-VERSION` say what of the kit's change was not taken.
 - **Left on purpose:** `orphan-exempt.txt` does not exist, as no page is left unlinked on purpose (a missing file means none). The site has no bundled `.claude/skills`, so the kit's skills are not synced.
 - **Checks:** `npm run check`, `npm run build`, `bash tests/check_analytics_gate.sh`, `bash tests/check_deploy.sh`, `SHIP_TEST_TTY=1 bash tests/check_ship_push.sh`, `npx playwright test`.

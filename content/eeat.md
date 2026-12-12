@@ -51,6 +51,9 @@ We suggest:
 - **Put a real name on it.** An About page with the people behind the business, and a name on
   articles.
 - **Show your experience.** Your own photos, your own cases, your qualifications where they matter.
+- **Show proof others gave you.** A certificate, a licence, a membership of a trade body, an award,
+  an article about you. Give the year, and link each one to the page of whoever gave it, so a reader
+  can check it. Show only what you can prove.
 - **Be easy to check.** Address, phone, opening hours, and the same details wherever you're listed.
 - **Say how you used AI** where a reader might wonder. This guide does it on its
   [About](/about/) page.

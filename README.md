@@ -22,7 +22,7 @@ Worker that runs no code of its own.
 
 How this site follows the Croftweaver kit. Method: the `website-site-sync` skill.
 
-- **Last synced:** v0.41 (`5eff3fbb0c9e21e448bd733f08041ec196420e44`), PR [PR], 2026-12-17. Before it: v0.40 (`a53ba098`, PR #36), v0.39 (`6bd794ea`, PR #32 at `075a1437`), v0.38 (`8e3c002e`, PR #30 at `96ba226e`), v0.36 (`39118dc7`, PR #27 at `eefe17a`). v0.37 changed no template. The stamp is `tests/TESTS-VERSION`.
+- **Last synced:** v0.41 (`5eff3fbb0c9e21e448bd733f08041ec196420e44`), PR #38, 2026-12-17. Before it: v0.40 (`a53ba098`, PR #36), v0.39 (`6bd794ea`, PR #32 at `075a1437`), v0.38 (`8e3c002e`, PR #30 at `96ba226e`), v0.36 (`39118dc7`, PR #27 at `eefe17a`). v0.37 changed no template. The stamp is `tests/TESTS-VERSION`.
 - **Kept at each sync:** `AGENTS.md` and `PUBLISHING.md` are merged by hand (the site's filled slots, its §5, its two-stage Workers text), `tests/navigation.spec.ts` keeps its footer test, `package.json` (Dependabot keeps it current; the Node floor, Astro, sitemap, Playwright and Wrangler versions, `node-html-parser` and the `css-what` overrides block of 0.41 came from the kit; `@types/node` stays on ^24), `wrangler.jsonc` and this README stay the site's own. The `kept:` lines in `tests/TESTS-VERSION` say what of the kit's change was not taken.
 - **Left on purpose:** `orphan-exempt.txt` does not exist, as no page is left unlinked on purpose (a missing file means none). The site has no bundled `.claude/skills`, so the kit's skills are not synced.
 - **Checks:** `npm run check`, `npm run build`, `bash tests/check_analytics_gate.sh`, `bash tests/check_deploy.sh`, `SHIP_TEST_TTY=1 bash tests/check_ship_push.sh`, `npx playwright test`.

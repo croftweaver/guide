@@ -40,7 +40,7 @@
 # pre-push gate, and ship.sh reads that gate's output, so a nested line must never pass for
 # the outer publish's own (ship.sh leaves those lines out of everything it checks).
 #
-# template-version: 0.38   (keep in step with scripts/ship.sh's marker)
+# template-version: 0.43   (keep in step with scripts/ship.sh's marker)
 set -euo pipefail
 CDPATH= cd -- "$(dirname -- "$0")/.."
 ship="$PWD/scripts/ship.sh"
@@ -48,6 +48,9 @@ self="$PWD/tests/$(basename -- "$0")"
 # Inside a real publish's pre-push gate in worktree mode, ship.sh hands this down; left set, the
 # hooks-setting cases below could not fail.
 unset SHIP_KEEP_HOOKS_PATH
+# A real publish sets its own ssh command for the push; inherited here it would hide the cases of
+# the ssh-command setting below.
+unset GIT_SSH_COMMAND GIT_SSH
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -90,6 +93,9 @@ case "$1" in
     case "$*" in
       "config --local --get ship.fromGitHub"|"config --local --bool --get ship.fromGitHub")
         [ -f "$FAKE_DIR/fromgithub" ] || exit 1; echo true ;;
+      # core.sshCommand: the owner's own ssh command, set by an `sshcommand` file.
+      "config --get core.sshCommand")
+        [ -f "$FAKE_DIR/sshcommand" ] || exit 1; cat "$FAKE_DIR/sshcommand" ;;
       *) echo "STUB: unexpected git invocation: git $*" >&2; exit 3 ;;
     esac ;;
   rev-parse)
@@ -181,6 +187,7 @@ case "$1" in
     esac ;;
   push)
     echo "$*" >> "$FAKE_DIR/pushes"
+    echo "${GIT_SSH_COMMAND-<unset>}" >> "$FAKE_DIR/sshcmds"
     n="$(wc -l < "$FAKE_DIR/pushes" | tr -d ' ')"
     [ -f "$FAKE_DIR/$n.out" ] || n=1
     cat "$FAKE_DIR/$n.out" >&2
@@ -258,7 +265,7 @@ expect() { # expect <case> <exit> <pushes> <message-fragment> [extra-PATH-dir]
   local line1="${want_line1:-$line1_default}"; want_line1=""
   local dir="$work/cases/$name" log="$work/$name.log" path="$work/bin:$PATH" got_exit pushes
   [ -n "$extra" ] && path="$extra:$path"
-  mkdir -p "$dir"; rm -f "$dir/pushes" "$dir/fetches" "$dir/settings" "$dir/fetchargs" "$dir/listcalls"; : > "$dir/pushes"
+  mkdir -p "$dir"; rm -f "$dir/pushes" "$dir/sshcmds" "$dir/fetches" "$dir/settings" "$dir/fetchargs" "$dir/listcalls"; : > "$dir/pushes"
   # The wrapper writes down its pid, then becomes ship.sh, so the pid is ship.sh's (the stub's
   # stop cases signal it).
   ( cd "$work/cwd" && FAKE_DIR="$dir" PATH="$path" bash -c 'echo "$$" > "$FAKE_DIR/shippid"; exec bash "$0"' "$ship" > "$log" 2>&1 ) && got_exit=0 || got_exit=$?
@@ -472,6 +479,11 @@ expect gatequoteshint 1 1 "can't name"
 # mistaken for it. Zero push attempts is the assertion that matters here.
 mkdir -p "$work/cases/diverged"; : > "$work/cases/diverged/diverged"
 expect diverged 1 0 "Publish blocked"
+case "${SHIP_GATE_SKIP_WORDING:-}" in ''|0|false|no)
+  if ! grep -qF "a save from the browser editor" "$work/diverged.log"; then
+    echo "✗ ship push gate [diverged]: the browser editor was not named as a possible cause."; fail=1
+  fi ;;
+esac
 if [ -s "$work/cases/diverged/listcalls" ]; then
   echo "✗ ship push gate [diverged]: the list of commits was read for a publish that is blocked:"
   sed 's/^/  | /' "$work/cases/diverged/listcalls"; fail=1
@@ -485,6 +497,65 @@ error: failed to push some refs to 'github.com:you/your-site.git'
 hint: Updates were rejected because the tip of your current branch is behind
 EOF
 expect raced 1 1 "moved while this was publishing"
+
+# --- a rule on GitHub refuses the push ---------------------------------------------
+# git's lines from a real ship against a GitHub ruleset on 2026-12-28 (cut to the lines around
+# the push; the repository's name replaced; git's version was not recorded).
+attempt ruleblock 1 1 <<'EOF'
+▶ pre-push gate: check, build and tests (scripts/verify.mjs)…
+✓ pre-push gate passed — pushing.
+remote: error: GH013: Repository rule violations found for refs/heads/production.        
+remote: Review all repository rules at https://github.com/you/your-site/rules?ref=refs%2Fheads%2Fproduction        
+remote: 
+remote: - Cannot update this protected ref.        
+remote: 
+To https://github.com/you/your-site.git
+ ! [remote rejected] c2a89ed08cd9baa5d5d329153bf81c801c0864d9 -> production (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/you/your-site.git'
+EOF
+expect ruleblock 1 1 "a rule on the branch does not allow it"
+case "${SHIP_GATE_SKIP_WORDING:-}" in ''|0|false|no)
+  for want in "Nothing was published" "Settings → Rules" "exception (bypass) list"; do
+    if ! grep -qF "$want" "$work/ruleblock.log"; then
+      echo "✗ ship push gate [ruleblock]: the owner was not told \"$want\"."; fail=1
+    fi
+  done
+  if grep -qF "can't name" "$work/ruleblock.log"; then
+    echo "✗ ship push gate [ruleblock]: a rule's refusal was also reported as unnamed."; fail=1
+  fi ;;
+esac
+# ...and with a stop asked for during the push, git's refusal still counts.
+mark rulestop stop
+attempt rulestop 1 1 < "$work/cases/ruleblock/1.out"
+expect rulestop 1 1 "a rule on the branch does not allow it"
+# A push that passes on a rule's exception says "rule violations" too, and went out. The
+# "Bypassed" words are as noted down after that test; its line breaks are not from a capture.
+mark rulebypass news
+attempt rulebypass 1 0 <<'EOF'
+▶ pre-push gate: check, build and tests (scripts/verify.mjs)…
+✓ pre-push gate passed — pushing.
+remote: Bypassed rule violations for refs/heads/production:
+remote:
+remote: - Cannot update this protected ref.
+remote:
+To https://github.com/you/your-site.git
+   16bf04a..5e78e56  main -> production
+EOF
+expect rulebypass 0 1 "✓ Pushed"
+# The same words with a push that then failed: not a refusal. These lines are not from a capture.
+attempt bypassfail 1 1 <<'EOF'
+remote: Bypassed rule violations for refs/heads/production:
+error: RPC failed; curl 56 Recv failure: Connection reset by peer
+fatal: the remote end hung up unexpectedly
+EOF
+expect bypassfail 1 1 "may or may not have completed"
+# A red gate whose output holds the refusal line is still a red gate.
+attempt gatequotesrule 1 1 <<'EOF'
+▶ pre-push gate: tests…
+ ! [remote rejected] 1111111111111111111111111111111111111111 -> production (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com:you/your-site.git'
+EOF
+expect gatequotesrule 1 1 "can't name"
 
 # --- the 2026-08-20 incident, verbatim: must NOT read as a divergence -----------
 attempt sshtimeout 1 1 <<'EOF'
@@ -519,6 +590,90 @@ attempt blipthengate 2 1 <<'EOF'
 error: failed to push some refs to 'github.com:you/your-site.git'
 EOF
 expect blipthengate 1 2 "can't name"
+
+# --- the connection closes while the pre-push gate runs: GitHub's idle timeout ---
+# The 2026-12-19 guide ship: the gate passed, git then printed only this line, and production had
+# not moved. Not a connect-time failure, so no retry; the ref may have landed.
+attempt closedbyremote 1 1 <<'EOF'
+▶ pre-push gate: tests…
+✓ pre-push gate passed
+Connection to ssh.github.com closed by remote host.
+EOF
+expect closedbyremote 1 1 "may or may not have completed"
+
+# The push gets the keepalive ssh command, read from what the push saw. That it stops the drop is
+# not tested: only a ship against GitHub shows it.
+if ! grep -qx 'ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=8' "$work/cases/closedbyremote/sshcmds"; then
+  echo "✗ ship push gate [closedbyremote]: the push did not get the keepalive ssh command (saw: $(cat "$work/cases/closedbyremote/sshcmds"))"; fail=1
+fi
+
+# ...but an ssh command the owner set is theirs: GIT_SSH_COMMAND in the environment, or core.sshCommand.
+attempt ownsshenv 1 1 <<'EOF'
+✓ pre-push gate passed
+Connection to ssh.github.com closed by remote host.
+EOF
+GIT_SSH_COMMAND='ssh -i /owner/key' expect ownsshenv 1 1 "may or may not have completed"
+if [ "$(cat "$work/cases/ownsshenv/sshcmds")" != 'ssh -i /owner/key' ]; then
+  echo "✗ ship push gate [ownsshenv]: the owner's GIT_SSH_COMMAND was replaced (saw: $(cat "$work/cases/ownsshenv/sshcmds"))"; fail=1
+fi
+
+attempt ownsshprog 1 1 <<'EOF'
+✓ pre-push gate passed
+Connection to ssh.github.com closed by remote host.
+EOF
+GIT_SSH=/owner/ssh expect ownsshprog 1 1 "may or may not have completed"
+if [ "$(cat "$work/cases/ownsshprog/sshcmds")" != '<unset>' ]; then
+  echo "✗ ship push gate [ownsshprog]: the owner's GIT_SSH was overridden by GIT_SSH_COMMAND (saw: $(cat "$work/cases/ownsshprog/sshcmds"))"; fail=1
+fi
+
+mark ownsshcfg sshcommand 'ssh -i /owner/key'
+attempt ownsshcfg 1 1 <<'EOF'
+✓ pre-push gate passed
+Connection to ssh.github.com closed by remote host.
+EOF
+expect ownsshcfg 1 1 "may or may not have completed"
+if [ "$(cat "$work/cases/ownsshcfg/sshcmds")" != '<unset>' ]; then
+  echo "✗ ship push gate [ownsshcfg]: core.sshCommand was overridden by GIT_SSH_COMMAND (saw: $(cat "$work/cases/ownsshcfg/sshcmds"))"; fail=1
+fi
+
+# After a passed gate, any network-looking line is a drop of a connection that was up: a retry would
+# run the gate again and wrongly say nothing was published. Before the gate it is still a blip.
+attempt resetaftergate 1 1 <<'EOF'
+▶ pre-push gate: tests…
+✓ pre-push gate passed
+Connection reset by 140.82.121.4 port 22
+fatal: Could not read from remote repository.
+EOF
+expect resetaftergate 1 1 "may or may not have completed"
+
+# The line is ssh's own: captured with OpenSSH_10.5p1 (`-o ServerAliveInterval=1 -o ServerAliveCountMax=2`
+# to a local sshd whose processes were stopped), stderr `Timeout, server localhost not responding.`, exit 255.
+attempt keepalivegaveup 1 1 <<'EOF'
+✓ pre-push gate passed
+Timeout, server localhost not responding.
+EOF
+expect keepalivegaveup 1 1 "may or may not have completed"
+
+# ...and before any gate output (the same for ssh's closed-by-remote line) it is a blip on a connection that never got to the hook: retried.
+attempt keepalivebefore 1 1 <<'EOF'
+Timeout, server localhost not responding.
+EOF
+attempt keepalivebefore 2 0 <<'EOF'
+To github.com:you/your-site.git
+   16bf04a..5e78e56  main -> production
+EOF
+mark keepalivebefore news
+expect keepalivebefore 0 2 "✓ Pushed"
+
+attempt closedbefore 1 1 <<'EOF'
+Connection to ssh.github.com closed by remote host.
+EOF
+attempt closedbefore 2 0 <<'EOF'
+To github.com:you/your-site.git
+   16bf04a..5e78e56  main -> production
+EOF
+mark closedbefore news
+expect closedbefore 0 2 "✓ Pushed"
 
 # --- other transports, same verdict --------------------------------------------
 attempt kexclosed 1 1 <<'EOF'
@@ -2595,6 +2750,6 @@ else
 fi
 if [ "$rg_n" = 0 ]; then rg_what="no checks on real git"; else rg_what="$rg_n checks on real git ($rg_list)"; fi
 if [ "$fail" -eq 0 ]; then
-  echo "✓ ship push gate: $checked publish outcomes classified correctly (fetch, ahead/behind, divergence, race, network, mid-transfer drop, red gate, access, stop, clean), and $rg_what${rg_skipped:+ ($rg_skipped)}${stub_skipped:+; skipped: $stub_skipped}"
+  echo "✓ ship push gate: $checked publish outcomes classified correctly (fetch, ahead/behind, divergence, race, network, mid-transfer drop, red gate, access, GitHub rule, stop, clean), and $rg_what${rg_skipped:+ ($rg_skipped)}${stub_skipped:+; skipped: $stub_skipped}"
 fi
 exit "$fail"

@@ -5,6 +5,6 @@ kept: PUBLISHING.md — the site's copy is two-stage and drops the single-stage 
 kept: tests/navigation.spec.ts — the site's footer test (its footer links croftweaver.com's privacy page, imprint and home page) stays beside the kit's 0.38 file
 kept: README.md — the site's own; the kit's 0.38, 0.39 and 0.41 changes to its README (file list, one sentence on orphan-exempt.txt, language-versions in the test list, the Node floor, two mentions) are not taken
 kept: package.json — the site's own, kept current by Dependabot; the kit's @types/node ^26 (0.39, 0.41) is not taken, since no test or script needs it; the 0.41 Node floor, sitemap, node-html-parser and the css-what override, and the 0.42 Astro, Playwright and Wrangler versions and the css-select override are taken; Vite stays on 8.4.4 (the starter's lockfile holds 8.4.5), which already shares one Rolldown with Astro
-left_out: .claude/hooks/git-stand.mjs — never committed to this repo; AGENTS.md still names it (noted at the 0.43 sync, not changed here)
-left_out: .claude/settings.json — never committed to this repo; SETUP.md still names it (noted at the 0.43 sync, not changed here)
-left_out: CONTENT_GUIDE.md — never committed to this repo; AGENTS.md still names it (noted at the 0.43 sync, not changed here)
+left_out: .claude/hooks/git-stand.mjs — never committed to this repo and no decision on it recorded; AGENTS.md still names it (noted at the 0.43 sync, not changed here)
+left_out: .claude/settings.json — never committed to this repo and no decision on it recorded; SETUP.md still names it (noted at the 0.43 sync, not changed here)
+left_out: CONTENT_GUIDE.md — never committed to this repo and no decision on it recorded; AGENTS.md still names it (noted at the 0.43 sync, not changed here)

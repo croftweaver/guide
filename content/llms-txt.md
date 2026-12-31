@@ -45,8 +45,8 @@ LLMs." It calls its own findings "context-dependent"
 
 ## What we saw on this site
 
-This guide has its own llms.txt. After launch we'll record here which visitors fetch it, with
-dates. Until then there is nothing to report.
+This guide went live on 9 November 2026 and has its own llms.txt. We haven't recorded yet which
+visitors fetch it. When we have, we'll add it here, with dates.
 
 ## Should you make one?
 

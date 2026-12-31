@@ -70,6 +70,7 @@ We suggest, in this order:
    customer would use.
 4. **Ask happy customers for reviews.** Google counts them for local results (above).
 5. **Ask the assistant again in a month,** with the same words, and write down what it says.
+   If you'd rather have it asked for you every week, that is one of the checks [Croftweaver runs on an existing site](https://croftweaver.com/established-sites).
 
 ## Questions
 

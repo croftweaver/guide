@@ -66,15 +66,35 @@ timeline"
 ## Our own timeline
 
 This guide is our test. From launch day, we record here when each search engine and AI assistant
-first visits, lists and cites it, together with everything we do to be found: the [Search Console](/glossary/#search-console) and
+first visits, lists and cites it, as far as we can see it, together with everything we do to be found: the [Search Console](/glossary/#search-console) and
 Bing submissions, [IndexNow](/glossary/#indexnow), and every link we place. A gap stays a gap; we never fill it with a zero.
 
 One honest limit: this guide lives at guide.croftweaver.com, a new address on a domain that already
 exists, not a brand-new domain.
 
-| Date | What we did | What happened |
-|---|---|---|
-| — | Not launched yet | — |
+| Date | What we did, and what happened |
+|---|---|
+| 9 November 2026 | The guide went live. We gave Bing its [sitemap](/glossary/#sitemap), and linked the guide from the menu, the footer and one page of croftweaver.com. Google showed it in its search results the same day, 7 times. |
+| 10 November 2026 | We linked the guide in the text of croftweaver.com's home page. |
+| 14 November 2026 | Bing read six pages. Its daily record starts on 13 November, so we can't see earlier visits. |
+| 18 November 2026 | The first click from Google. The second came on 11 December. |
+| 23 November 2026 | Perplexity returned our home page among its sources, for a question about Croftweaver, which publishes this guide. We can't tell whether its answer used the page. |
+| 2 December 2026 | We added a page about moving a website, and linked it from croftweaver.com. |
+| 3 December 2026 | We submitted all 19 pages to Bing. |
+| 6 December 2026 | Bing listed its first page of the guide. |
+| 31 December 2026 | Google lists 17 of our 19 pages. Bing listed 14 the day before. |
+
+**So far:** Google showed the guide on its first day. Bing took 27 days to list one page.
+
+Being listed isn't being visited. From 2 to 29 December, Google showed our pages 645 times and sent
+one click. On average they stood at about place 44.
+
+**What we don't know:** when the AI companies' crawlers first came, because we have no dated record
+of it. And whether AI assistants cite this guide for the questions it answers: we haven't tested that
+yet. The Perplexity line comes from a weekly check about Croftweaver, not about this guide.
+
+Sources: Google Search Console, [Bing Webmaster Tools](/glossary/#bing-webmaster-tools) and our own weekly AI check, read on 31 December
+2026. Croftweaver's own site has a log like this too: [its case study](https://croftweaver.com/case-study).
 
 ## What you can do to be found sooner
 
@@ -101,4 +121,4 @@ Not on Google: "Google doesn't accept payment to crawl a site more frequently, o
 
 ---
 
-Checked on 3 November 2026.
+Checked on 3 November 2026. Our own timeline: 31 December 2026.

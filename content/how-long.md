@@ -90,8 +90,8 @@ reported a listed page after 27 days.
 Being listed isn't being visited. From 2 to 29 December, Google showed our pages 645 times and sent
 one click. On average they stood at about place 44.
 
-**What we haven't done:** submitted our sitemap to Google, or used IndexNow. Our
-[robots.txt](/glossary/#robots-txt) names the sitemap.
+**Not in our records:** on 31 December, Search Console listed no sitemap submitted for this guide, and
+the guide had no IndexNow key. Our [robots.txt](/glossary/#robots-txt) names the sitemap.
 
 **What we don't know:** when the AI companies' crawlers first came, because we have no dated record
 of it. And whether AI assistants cite this guide for the questions it answers: we haven't tested that
